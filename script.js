@@ -118,23 +118,25 @@ FAQ.forEach(([q, a]) => {
 
 // Portal
 const portal = $("#portal"), menuBtn = $("#menuBtn");
-const setPortal = open => {
+const setPortal = (open, refocus = true) => {
   portal.hidden = !open;
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.textContent = open ? "Cerrar portal ✕" : "Explorar ✦";
   if (open) { const first = portal.querySelector("a"); if (first) first.focus(); }
-  else menuBtn.focus();
+  else if (refocus) menuBtn.focus();
 };
 menuBtn.addEventListener("click", () => setPortal(portal.hidden));
-portal.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setPortal(false)));
+portal.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setPortal(false, false)));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !portal.hidden) setPortal(false); });
 
 // Tema claro/oscuro + tonos vivos
 const themeBtn = $("#themeBtn");
+try { if (localStorage.tonalixTema === "light") { document.documentElement.dataset.theme = "light"; themeBtn.setAttribute("aria-pressed", "true"); } } catch (e) {}
 themeBtn.addEventListener("click", () => {
   const light = document.documentElement.dataset.theme !== "light";
   document.documentElement.dataset.theme = light ? "light" : "dark";
   themeBtn.setAttribute("aria-pressed", String(light));
+  try { localStorage.tonalixTema = light ? "light" : "dark"; } catch (e) {}
 });
 const chips = [...document.querySelectorAll(".chip[data-hue]")];
 const setHue = hue => {
@@ -254,8 +256,76 @@ document.querySelectorAll(".reveal").forEach(n => io.observe(n));
     if (e.key === "ArrowLeft") { show(cur - 1); play(); }
   });
   ["pointerenter", "focusin"].forEach(ev => stage.addEventListener(ev, () => { paused = true; stop(); show(cur); }));
-  ["pointerleave", "focusout"].forEach(ev => stage.addEventListener(ev, () => { paused = false; play(); }));
+  stage.addEventListener("pointerleave", () => { paused = false; play(); });
+  stage.addEventListener("focusout", e => { if (!stage.contains(e.relatedTarget)) { paused = false; play(); } });
   document.addEventListener("visibilitychange", play);
   new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; play(); }), { threshold: 0.25 }).observe(stage);
   show(0);
+})();
+
+// ===== Inspiraciones nuevas: palabras, contador, magnéticos, progreso, apilado =====
+(function () {
+  "use strict";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  // 1. Titulares palabra por palabra
+  if (!reduce && "IntersectionObserver" in window) {
+    const wio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("words-in"); wio.unobserve(e.target); }
+    }), { threshold: 0.35 });
+    document.querySelectorAll("h2.big").forEach(h => {
+      let idx = 0;
+      [...h.childNodes].forEach(node => {
+        if (node.nodeType !== 3 || !node.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(part => {
+          if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = el("span", "word", part); w.style.setProperty("--wi", idx++);
+          frag.appendChild(w);
+        });
+        h.replaceChild(frag, node);
+      });
+      if (idx > 1) { h.classList.add("words"); wio.observe(h); }
+    });
+  }
+  // 2. Contador de secciones de cristal
+  const secs = [...document.querySelectorAll("main section, body > section")];
+  if (secs.length > 1) {
+    const pill = el("div", "sec-counter"); pill.setAttribute("aria-hidden", "true");
+    const num = el("b", "", "01"), tot = el("span", "", "/ " + String(secs.length).padStart(2, "0"));
+    pill.append(num, tot); document.body.appendChild(pill);
+    const sio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        num.textContent = String(secs.indexOf(e.target) + 1).padStart(2, "0");
+        pill.classList.remove("tick"); void pill.offsetWidth; pill.classList.add("tick");
+      }
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    secs.forEach(s => sio.observe(s));
+  }
+  // 3. Botones magnéticos (WhatsApp incluido, sin tocar enlaces)
+  if (fine && !reduce) document.querySelectorAll(".btn, .wa-float").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18) + "px " + ((e.clientY - r.top - r.height / 2) * 0.28) + "px";
+    });
+    b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+  });
+  // 4. Barra de progreso de lectura + marquesina reactiva
+  const bar = el("div", "read-progress"); bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  const mq = $(".marquee"); let lastY = scrollY, base = null, ticking = false;
+  addEventListener("scroll", () => {
+    if (mq && !reduce) {
+      const v = Math.min(Math.abs(scrollY - lastY), 90);
+      mq.style.setProperty("--mq-boost", String(1 + v / 14));
+      clearTimeout(base); base = setTimeout(() => mq.style.setProperty("--mq-boost", "1"), 240);
+    }
+    lastY = scrollY;
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ")";
+    });
+  }, { passive: true });
 })();
