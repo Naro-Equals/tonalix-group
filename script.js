@@ -1,18 +1,27 @@
 "use strict";
 const $ = (s, c) => (c || document).querySelector(s);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+// WhatsApp oficial de la web original de Tonalix
+const WA_NUM = "528137022977";
+const wa = msg => "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("Hola Tonalix, " + msg);
+const waBtn = (label, msg) => { const a = el("a", "btn wa", label); a.href = wa(msg); a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
 
 const BRANCHES = [
   { n: "Capital", h: "capital claro", hue: 95, badge: "Inversiones",
-    p: "Participación en utilidades, explicada antes de decidir. Toda inversión puede perder parte o todo el capital; no se garantizan rendimientos." },
+    p: "Participación en utilidades, explicada antes de decidir. Toda inversión puede perder parte o todo el capital; no se garantizan rendimientos.",
+    cta: "Pedir información", msg: "quiero información de Tonalix Capital" },
   { n: "Mobility", h: "maneja y genera", hue: 190, badge: "Renta de autos",
-    p: "Renta de unidades Chevrolet Aveo para socios conductores de Uber. Tonalix nació operando Aveos desde 2024." },
+    p: "Renta de unidades Chevrolet Aveo para socios conductores de Uber. Tonalix nació operando Aveos desde 2024.",
+    cta: "Quiero un Aveo", msg: "quiero rentar un Aveo para trabajar" },
   { n: "Wear", h: "viste a tu equipo", hue: 280, badge: "Ropa corporativa",
-    p: "Ropa playera y uniformes, sencillos y de calidad, con tu logo en DTF." },
+    p: "Ropa playera y uniformes, sencillos y de calidad, con tu logo en DTF.",
+    cta: "Armar prenda", msg: "quiero cotizar prendas con mi logo en DTF" },
   { n: "Ops", h: "como nuevo", hue: 25, badge: "Limpieza técnica",
-    p: "Tapicería, cocinas, electrodomésticos y protectores. Protocolo de 9 pasos y garantía de 7 días." },
+    p: "Tapicería, cocinas, electrodomésticos y protectores. Protocolo de 9 pasos y garantía de 7 días.",
+    cta: "Cotizar limpieza", msg: "quiero cotizar una limpieza" },
   { n: "Neralu", h: "mundo neralu", hue: 320, badge: "Apps",
-    p: "Apps hechas desde cero: Android TV con Neralu Remote, Android universal y utilidades a medida." }
+    p: "Apps hechas desde cero: Android TV con Neralu Remote, Android universal y utilidades a medida.",
+    cta: "Cotizar una app", msg: "quiero cotizar una app o extensión" }
 ];
 const SERVICES = [
   ["Salas", 350], ["Colchones", 300], ["Sillas (cada una)", 100],
@@ -38,6 +47,8 @@ const FAQ = [
   ["¿Cubren fuera de CDMX?", "Cubrimos la CDMX y zonas metropolitanas del Estado de México a menos de 40 km. Más lejos aplica logística especial."],
   ["¿Cómo puedo pagar?", "Con tarjeta por link de pago seguro, transferencia SPEI o efectivo al terminar. Pagos en parcialidades en servicios de más de $2,000 MXN."],
   ["¿En cuánto tiempo llegan?", "En temporada normal, de 24 a 48 horas. Te confirmamos la fecha exacta por WhatsApp."],
+  ["¿Qué incluye electrodomésticos?", "Diagnóstico, limpieza interna y mantenimiento preventivo de refrigeradores, lavadoras, secadoras, microondas y más. El diagnóstico inicial es gratis."],
+  ["¿Hay contratos mensuales?", "Sí, con precio preferencial para empresas, restaurantes, hoteles y clientes frecuentes."],
   ["¿Dan factura?", "Sí, CFDI 4.0. Manda tus datos fiscales al cotizar."]
 ];
 
@@ -57,6 +68,7 @@ BRANCHES.forEach((b, i) => {
   body.appendChild(el("span", "badge", b.badge));
   body.appendChild(el("h3", "", "Tonalix " + b.n));
   body.appendChild(el("p", "", b.h + " — " + b.p));
+  body.appendChild(waBtn(b.cta, b.msg));
   card.append(vis, body);
   carousel.appendChild(card);
 });
@@ -69,7 +81,7 @@ carousel.addEventListener("keydown", e => {
 });
 
 // Cotizador Ops
-const grid = $("#services"), note = $("#totalNote"), chosen = new Set();
+const grid = $("#services"), note = $("#totalNote"), chosen = new Set(), opsWa = $("#opsWa");
 SERVICES.forEach(([name, price], i) => {
   const t = el("button", "tile reveal");
   t.type = "button"; t.setAttribute("aria-pressed", "false");
@@ -77,9 +89,11 @@ SERVICES.forEach(([name, price], i) => {
   t.addEventListener("click", () => {
     chosen.has(i) ? chosen.delete(i) : chosen.add(i);
     t.setAttribute("aria-pressed", String(chosen.has(i)));
-    if (!chosen.size) { note.textContent = "Toca servicios para armar tu cotización estimada."; return; }
-    let total = 0; chosen.forEach(j => total += SERVICES[j][1]);
+    if (!chosen.size) { note.textContent = "Toca servicios para armar tu cotización estimada."; opsWa.href = wa("quiero cotizar una limpieza"); return; }
+    let total = 0; const names = [];
+    chosen.forEach(j => { total += SERVICES[j][1]; names.push(SERVICES[j][0]); });
     note.textContent = "Estimado desde $" + total.toLocaleString("es-MX") + " MXN · con 12% en tu primer servicio: $" + Math.round(total * 0.88).toLocaleString("es-MX") + " MXN. Precio final según tamaño y estado.";
+    opsWa.href = wa("quiero cotizar: " + names.join(", ") + ". Estimado desde $" + total.toLocaleString("es-MX") + " MXN");
   });
   grid.appendChild(t);
 });
@@ -133,6 +147,65 @@ const setHue = hue => {
 };
 chips.forEach(c => c.addEventListener("click", () => setHue(Number(c.dataset.hue))));
 $("#surprise").addEventListener("click", () => setHue(Math.floor(Math.random() * 360)));
+
+// Capital: el formulario solo arma el mensaje de WhatsApp
+(function () {
+  const name = $("#capName"), amount = $("#capAmount"), link = $("#capWa");
+  if (!link) return;
+  const update = () => {
+    let msg = "quiero información de Tonalix Capital";
+    const n = name.value.trim().slice(0, 60), a = amount.value.trim().slice(0, 20);
+    if (n) msg += ". Soy " + n;
+    if (a) msg += ". Monto que me interesa: " + a;
+    link.href = wa(msg);
+  };
+  [name, amount].forEach(i => i.addEventListener("input", update));
+})();
+
+// Mobility: documentos que ya tienes
+(function () {
+  const link = $("#mobWa"), docs = [...document.querySelectorAll(".doc")];
+  if (!link) return;
+  docs.forEach(b => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = b.dataset.doc + (on ? " ✓" : "");
+    const have = docs.filter(d => d.getAttribute("aria-pressed") === "true").map(d => d.dataset.doc);
+    link.href = wa("quiero rentar un Aveo para trabajar" + (have.length ? ". Ya tengo: " + have.join(", ") : ""));
+  }));
+})();
+
+// Wear: configurador color/talla + logo local
+(function () {
+  const link = $("#wearWa"), path = $("#teePath"), text = $("#teeText"), img = $("#teeImg"), file = $("#logoFile");
+  if (!link) return;
+  const COLORS = { "Negra": "#283330", "Blanca": "#fafafa", "Verde": "#2d3736", "Neón": "#89f336" };
+  let color = "Negra", size = "M";
+  const update = () => {
+    path.setAttribute("fill", COLORS[color]);
+    text.setAttribute("fill", color === "Negra" || color === "Verde" ? "#fafafa" : "#283330");
+    link.href = wa("quiero prendas color " + color + ", talla " + size + ", con mi logo en DTF");
+  };
+  const wire = (sel, key, set) => document.querySelectorAll(sel).forEach(b => b.addEventListener("click", () => {
+    set(b.dataset[key]);
+    document.querySelectorAll(sel).forEach(x => {
+      const on = x === b;
+      x.setAttribute("aria-pressed", String(on));
+      x.textContent = x.dataset[key] + (on ? " ✓" : "");
+    });
+    update();
+  }));
+  wire(".wear-color", "color", v => { color = v; });
+  wire(".wear-size", "size", v => { size = v; });
+  file.addEventListener("change", () => {
+    const f = file.files && file.files[0];
+    if (!f || !f.type.startsWith("image/") || f.size > 4000000) return;
+    const reader = new FileReader();
+    reader.addEventListener("load", () => { img.setAttribute("href", String(reader.result)); text.setAttribute("opacity", "0"); });
+    reader.readAsDataURL(f);
+  });
+  update();
+})();
 
 // Reveal al scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
