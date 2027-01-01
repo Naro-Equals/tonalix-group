@@ -1,7 +1,18 @@
-# Tonalix Group — vitrina pública
+# Tonalix Group — Capital, Mobility, Wear, Ops y Mundo Neralu
 
-Web pública de **Tonalix Group**: Capital, Mobility, Wear, Ops y Mundo Neralu.
-Todo en movimiento, desde la Ciudad de México.
+**Web oficial: https://naro-equals.github.io/tonalix-group/**
+
+Web pública de **Tonalix Group** (Grupo Comercial Tonalix), todo en movimiento
+desde la Ciudad de México, fundada por **Naro**:
+
+- **Tonalix Capital** — inversiones y capital en movimiento.
+- **Tonalix Mobility** — movilidad y autos.
+- **Tonalix Wear** — ropa corporativa y playeras personalizadas.
+- **Tonalix Ops** — limpieza técnica profesional, con cotizador en línea.
+- **Mundo Neralu** — apps Android y proyectos web de Naro:
+  https://naro-equals.github.io/portafolio-proyectos/
+
+Contacto e ingreso por WhatsApp desde la web oficial.
 
 - Sitio: https://naro-equals.github.io/tonalix-group/
 - Universo de apps: https://naro-equals.github.io/portafolio-proyectos/
