@@ -86,3 +86,30 @@ footer p{color:var(--muted)}
 .founder-body p{color:var(--muted);line-height:1.6}
 .founder-stats{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;font-weight:800}
 .founder-stats span::before{content:"◆ ";color:var(--accent);font-size:9px;vertical-align:2px}
+
+/* «Lo que dicen»: citas editoriales de cada rama sobre negro con brillos */
+.voices-title{animation:voices-glitch 7s steps(1,end) infinite}
+@keyframes voices-glitch{0%,88%,93%,100%{text-shadow:none;transform:none}89%{text-shadow:3px 0 rgba(34,211,238,.7),-3px 0 rgba(240,171,252,.7);transform:translateX(-2px) skewX(-1.5deg)}90%{text-shadow:-2px 0 rgba(34,211,238,.6),2px 0 rgba(240,171,252,.6);transform:translateX(2px)}91%{text-shadow:2px 0 rgba(34,211,238,.5),-2px 0 rgba(240,171,252,.5);transform:translateX(-1px)}}
+.voices-stage{--vh:95;position:relative;overflow:hidden;margin-top:36px;padding:clamp(34px,6vw,72px);border-radius:42px;border:1px solid rgba(255,255,255,.16);color:#f4f7f2;background:radial-gradient(70% 90% at 85% 0%,hsl(var(--vh) 90% 55%/.32),transparent 60%),radial-gradient(50% 70% at 0% 100%,hsl(calc(var(--vh) + 70) 90% 55%/.22),transparent 60%),#050607;backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 34px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);transition:background .8s}
+.voices-stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.8px),radial-gradient(circle,hsl(var(--vh) 90% 70%) 0 1.2px,transparent 2.2px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);background-size:130px 130px,190px 190px,3px 3px,3px 3px;animation:twinkle 3.4s ease-in-out infinite alternate}
+.voices-mark{position:absolute;top:-.32em;right:.08em;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(9rem,24vw,17rem);line-height:1;color:hsl(var(--vh) 90% 65%/.28);pointer-events:none}
+.voices-stack{position:relative;display:grid;min-height:clamp(230px,34vw,330px)}
+.voice{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(26px) scale(.985);transition:opacity .7s,transform .7s,visibility .7s}
+.voice.is-active{opacity:1;visibility:visible;transform:none}
+.voice p{margin:0;max-width:16ch;font-size:clamp(2rem,6.2vw,4.6rem);font-weight:900;letter-spacing:-.035em;line-height:1.02}
+.voice footer{padding:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.voice footer strong{font-size:1.05rem}
+.voice footer strong::before{content:"— ";color:hsl(var(--vh) 90% 65%)}
+.voice footer span{color:#b9c4ba;font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.voices-bar{position:relative;height:3px;margin-top:30px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.voices-bar span{display:block;height:100%;background:linear-gradient(90deg,hsl(var(--vh) 90% 62%),hsl(calc(var(--vh) + 70) 90% 68%));transform:scaleX(0);transform-origin:left}
+.voices-controls{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.voices-count{margin:0;font-weight:900;letter-spacing:.18em;color:#b9c4ba}
+.voices-nav{display:flex;gap:8px}
+.voices-nav .pill{background:rgba(255,255,255,.08);color:#f4f7f2;border-color:rgba(255,255,255,.22)}
+.voices-index{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.voices-index button{font:inherit;font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;backdrop-filter:blur(12px);transition:transform .25s,background .25s,color .25s}
+.voices-index button span{color:var(--accent);margin-right:.5em}
+.voices-index button:hover{transform:translateY(-2px)}
+.voices-index button[aria-pressed=true]{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#0b100c;border-color:transparent}
+.voices-index button[aria-pressed=true] span{color:#0b100c}

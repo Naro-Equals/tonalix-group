@@ -139,3 +139,50 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }), { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+
+// «Lo que dicen»: rotación editorial de frases de cada rama
+(function () {
+  const stage = $("#voicesStage");
+  if (!stage) return;
+  const voices = [...stage.querySelectorAll(".voice")];
+  const indexBtns = [...document.querySelectorAll("[data-voice]")];
+  const count = $("#voicesCount"), bar = $("#voicesProgress");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DUR = 5200;
+  let cur = 0, timer = null, visible = false, paused = false;
+  function show(i) {
+    cur = (i + voices.length) % voices.length;
+    voices.forEach((v, j) => {
+      v.classList.toggle("is-active", j === cur);
+      if (j === cur) v.removeAttribute("aria-hidden"); else v.setAttribute("aria-hidden", "true");
+    });
+    indexBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(j === cur)));
+    stage.style.setProperty("--vh", voices[cur].dataset.hue || 95);
+    count.textContent = "0" + (cur + 1) + " / 0" + voices.length;
+    bar.style.transition = "none"; bar.style.transform = "scaleX(0)";
+    if (!reduce && visible && !paused) {
+      void bar.offsetWidth;
+      bar.style.transition = "transform " + DUR + "ms linear";
+      bar.style.transform = "scaleX(1)";
+    }
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function play() {
+    stop();
+    if (reduce || !visible || paused || document.hidden) return;
+    timer = setInterval(() => show(cur + 1), DUR);
+    show(cur);
+  }
+  $("#voicePrev").addEventListener("click", () => { show(cur - 1); play(); });
+  $("#voiceNext").addEventListener("click", () => { show(cur + 1); play(); });
+  indexBtns.forEach(b => b.addEventListener("click", () => { show(Number(b.dataset.voice)); play(); }));
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { show(cur + 1); play(); }
+    if (e.key === "ArrowLeft") { show(cur - 1); play(); }
+  });
+  ["pointerenter", "focusin"].forEach(ev => stage.addEventListener(ev, () => { paused = true; stop(); show(cur); }));
+  ["pointerleave", "focusout"].forEach(ev => stage.addEventListener(ev, () => { paused = false; play(); }));
+  document.addEventListener("visibilitychange", play);
+  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; play(); }), { threshold: 0.25 }).observe(stage);
+  show(0);
+})();
