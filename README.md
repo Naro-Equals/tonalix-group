@@ -9,7 +9,7 @@ Todo en movimiento, desde la Ciudad de México.
 Este repositorio es solo la vitrina pública (HTML/CSS/JS estático, sin secretos).
 El código fuente de la plataforma vive en un repositorio privado.
 
-© 2026 Abraham García / Tonalix Group — Todos los derechos reservados (ver `LICENSE`).
+© 2026 Naro / Tonalix Group — Todos los derechos reservados (ver `LICENSE`).
 Canal oficial: `github.com/Naro-Equals/tonalix-group` (ver `SECURITY.md`).
 
 <!-- Sello Neralu: Tonalix Group · huella de autoría 75f89e8650491ce2 · canal oficial: github.com/Naro-Equals/tonalix-group -->
