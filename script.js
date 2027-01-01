@@ -1,0 +1,141 @@
+"use strict";
+const $ = (s, c) => (c || document).querySelector(s);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+
+const BRANCHES = [
+  { n: "Capital", h: "capital claro", hue: 95, badge: "Inversiones",
+    p: "Participación en utilidades, explicada antes de decidir. Toda inversión puede perder parte o todo el capital; no se garantizan rendimientos." },
+  { n: "Mobility", h: "maneja y genera", hue: 190, badge: "Renta de autos",
+    p: "Renta de unidades Chevrolet Aveo para socios conductores de Uber. Tonalix nació operando Aveos desde 2024." },
+  { n: "Wear", h: "viste a tu equipo", hue: 280, badge: "Ropa corporativa",
+    p: "Ropa playera y uniformes, sencillos y de calidad, con tu logo en DTF." },
+  { n: "Ops", h: "como nuevo", hue: 25, badge: "Limpieza técnica",
+    p: "Tapicería, cocinas, electrodomésticos y protectores. Protocolo de 9 pasos y garantía de 7 días." },
+  { n: "Neralu", h: "mundo neralu", hue: 320, badge: "Apps",
+    p: "Apps hechas desde cero: Android TV con Neralu Remote, Android universal y utilidades a medida." }
+];
+const SERVICES = [
+  ["Salas", 350], ["Colchones", 300], ["Sillas (cada una)", 100],
+  ["Interior de auto", 500], ["Cocina y campana", 600],
+  ["Microondas y electrodomésticos", 400], ["Protector repelente", 450]
+];
+const STEPS = [
+  ["Inspección de fibra", "Identificamos manchas y tipo de tela para elegir el tratamiento."],
+  ["Prueba de solidez", "Probamos en una zona oculta para cuidar el color."],
+  ["Aspirado profesional", "Quitamos ácaros, polvo y sedimentos profundos."],
+  ["Pre-tratamiento", "Disolvemos manchas difíciles y eliminamos gérmenes."],
+  ["Limpieza técnica", "Agitación manual o con microfibra, según la fibra."],
+  ["Extracción", "Lavado profundo que succiona la suciedad sin dejar humedad."],
+  ["Peinado", "Alineamos las fibras para un acabado parejo y un secado más rápido."],
+  ["Desodorización", "Opcional, para olores de mascotas o humedad."],
+  ["Protección final", "Opcional, repele líquidos y alarga la vida del mueble."]
+];
+const FAQ = [
+  ["¿Cuánto dura la garantía?", "Si tienes observaciones en los primeros 7 días, regresamos sin cargo, según los términos de tu contrato de servicio."],
+  ["¿Qué químicos usan?", "Químicos certificados y biodegradables, seguros para el ambiente, mascotas y niños. Sin cloruros agresivos ni solventes tóxicos."],
+  ["¿Cuánto tarda en secar la tapicería?", "De 4 a 6 horas, según la tela, el ambiente y si pides desodorización y protección final."],
+  ["¿Qué requisitos hay para participar en Capital?", "Ser mayor de 18 años, tener identificación vigente y llenar el formulario. Un asesor te contacta para explicar el esquema de participación."],
+  ["¿Cubren fuera de CDMX?", "Cubrimos la CDMX y zonas metropolitanas del Estado de México a menos de 40 km. Más lejos aplica logística especial."],
+  ["¿Cómo puedo pagar?", "Con tarjeta por link de pago seguro, transferencia SPEI o efectivo al terminar. Pagos en parcialidades en servicios de más de $2,000 MXN."],
+  ["¿En cuánto tiempo llegan?", "En temporada normal, de 24 a 48 horas. Te confirmamos la fecha exacta por WhatsApp."],
+  ["¿Dan factura?", "Sí, CFDI 4.0. Manda tus datos fiscales al cotizar."]
+];
+
+// Marquee
+const track = $("#marqueeTrack");
+for (let r = 0; r < 2; r++) {
+  ["CAPITAL ✦", "MOBILITY ✦", "WEAR ✦", "OPS ✦", "MUNDO NERALU ✦", "TODO EN MOVIMIENTO ✦"].forEach(t => track.appendChild(el("span", "", t)));
+}
+
+// Carousel de ramas
+const carousel = $("#carousel");
+BRANCHES.forEach((b, i) => {
+  const card = el("article", "card reveal");
+  const vis = el("div", "card-visual", "0" + (i + 1));
+  vis.style.setProperty("--ch", b.hue);
+  const body = el("div", "card-body");
+  body.appendChild(el("span", "badge", b.badge));
+  body.appendChild(el("h3", "", "Tonalix " + b.n));
+  body.appendChild(el("p", "", b.h + " — " + b.p));
+  card.append(vis, body);
+  carousel.appendChild(card);
+});
+const step = () => Math.min(398, carousel.clientWidth * 0.85);
+$("#prevBtn").addEventListener("click", () => carousel.scrollBy({ left: -step(), behavior: "smooth" }));
+$("#nextBtn").addEventListener("click", () => carousel.scrollBy({ left: step(), behavior: "smooth" }));
+carousel.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") carousel.scrollBy({ left: step(), behavior: "smooth" });
+  if (e.key === "ArrowLeft") carousel.scrollBy({ left: -step(), behavior: "smooth" });
+});
+
+// Cotizador Ops
+const grid = $("#services"), note = $("#totalNote"), chosen = new Set();
+SERVICES.forEach(([name, price], i) => {
+  const t = el("button", "tile reveal");
+  t.type = "button"; t.setAttribute("aria-pressed", "false");
+  t.append(el("b", "", name), el("span", "", "desde $" + price.toLocaleString("es-MX") + " MXN"));
+  t.addEventListener("click", () => {
+    chosen.has(i) ? chosen.delete(i) : chosen.add(i);
+    t.setAttribute("aria-pressed", String(chosen.has(i)));
+    if (!chosen.size) { note.textContent = "Toca servicios para armar tu cotización estimada."; return; }
+    let total = 0; chosen.forEach(j => total += SERVICES[j][1]);
+    note.textContent = "Estimado desde $" + total.toLocaleString("es-MX") + " MXN · con 12% en tu primer servicio: $" + Math.round(total * 0.88).toLocaleString("es-MX") + " MXN. Precio final según tamaño y estado.";
+  });
+  grid.appendChild(t);
+});
+
+// Protocolo
+const steps = $("#steps");
+STEPS.forEach(([a, b], i) => {
+  const li = el("li", "reveal");
+  const div = el("div");
+  div.append(el("b", "", a), el("p", "", b));
+  li.append(el("span", "num", "0" + (i + 1)), div);
+  steps.appendChild(li);
+});
+
+// FAQ
+const faq = $("#faqList");
+FAQ.forEach(([q, a]) => {
+  const d = el("details", "reveal");
+  d.append(el("summary", "", q), el("p", "", a));
+  faq.appendChild(d);
+});
+
+// Portal
+const portal = $("#portal"), menuBtn = $("#menuBtn");
+const setPortal = open => {
+  portal.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "Cerrar portal ✕" : "Explorar ✦";
+  if (open) { const first = portal.querySelector("a"); if (first) first.focus(); }
+  else menuBtn.focus();
+};
+menuBtn.addEventListener("click", () => setPortal(portal.hidden));
+portal.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setPortal(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !portal.hidden) setPortal(false); });
+
+// Tema claro/oscuro + tonos vivos
+const themeBtn = $("#themeBtn");
+themeBtn.addEventListener("click", () => {
+  const light = document.documentElement.dataset.theme !== "light";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  themeBtn.setAttribute("aria-pressed", String(light));
+});
+const chips = [...document.querySelectorAll(".chip[data-hue]")];
+const setHue = hue => {
+  document.documentElement.style.setProperty("--hue", hue);
+  chips.forEach(c => {
+    const on = Number(c.dataset.hue) === hue;
+    c.setAttribute("aria-pressed", String(on));
+    c.textContent = c.textContent.replace(/ ✓$/, "") + (on ? " ✓" : "");
+  });
+};
+chips.forEach(c => c.addEventListener("click", () => setHue(Number(c.dataset.hue))));
+$("#surprise").addEventListener("click", () => setHue(Math.floor(Math.random() * 360)));
+
+// Reveal al scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(n => io.observe(n));

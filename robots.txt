@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://naro-equals.github.io/tonalix-group/sitemap.xml

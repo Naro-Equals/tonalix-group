@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tonalix Group — Todo en movimiento</title>
+<meta name="description" content="Tonalix Group: inversiones, movilidad, ropa corporativa, limpieza técnica y Mundo Neralu, desde la Ciudad de México.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#101614">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Tonalix Group">
+<meta property="og:title" content="Tonalix Group — Todo en movimiento">
+<meta property="og:description" content="Capital, Mobility, Wear, Ops y Mundo Neralu. Un ecosistema, cinco ramas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- Sello Neralu: Tonalix Group · huella de autoría 75f89e8650491ce2 · canal oficial: github.com/Naro-Equals/tonalix-group -->
+</head>
+<body>
+<div class="sequins" aria-hidden="true"></div>
+<div class="orb" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#inicio">TONALIX<sup>®</sup> <span>GROUP</span></a>
+  <div class="top-actions">
+    <button id="themeBtn" class="pill" type="button" aria-pressed="false">Claro / oscuro</button>
+    <button id="menuBtn" class="pill solid" type="button" aria-expanded="false" aria-controls="portal">Explorar ✦</button>
+  </div>
+</header>
+
+<nav id="portal" class="portal" hidden aria-label="Portal de navegación">
+  <p class="portal-kicker">Portal Tonalix</p>
+  <a href="#ramas"><span>01</span> Las Cinco Ramas</a>
+  <a href="#ops"><span>02</span> Ops · Limpieza Técnica</a>
+  <a href="#metodo"><span>03</span> El Protocolo de 9 Pasos</a>
+  <a href="#neralu"><span>04</span> Mundo Neralu</a>
+  <a href="#faq"><span>05</span> Preguntas Frecuentes</a>
+  <p class="portal-foot">Todo en movimiento · CDMX y zona metropolitana</p>
+</nav>
+
+<main id="inicio">
+  <section class="hero">
+    <p class="kicker">✦ Grupo Comercial Tonalix · Ciudad de México ✦</p>
+    <h1 class="glitch" data-text="TONALIX">TONALIX</h1>
+    <h2 class="hero-sub">todo en <em>movimiento</em></h2>
+    <p class="lede">Inversiones, autos, ropa, limpieza y apps. Cinco ramas, un solo ecosistema que se mueve contigo.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#ramas">Conocer las ramas ↓</a>
+      <a class="btn glass" href="https://naro-equals.github.io/portafolio-proyectos/" rel="noopener">Entrar a Mundo Neralu ↗</a>
+    </div>
+    <div class="chips" role="group" aria-label="Temas">
+      <button class="chip" type="button" data-hue="95" aria-pressed="true">Neón Tonalix ✓</button>
+      <button class="chip" type="button" data-hue="190" aria-pressed="false">Aurora Cian</button>
+      <button class="chip" type="button" data-hue="280" aria-pressed="false">Violeta Órbita</button>
+      <button class="chip" type="button" data-hue="25" aria-pressed="false">Ámbar Solar</button>
+      <button id="surprise" class="chip" type="button">Sorpréndeme ✦</button>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section id="ramas" class="section">
+    <p class="kicker">(01) — Órbita de Cristal</p>
+    <h2 class="big">Las cinco <em>ramas</em></h2>
+    <p class="lede">Desliza las tarjetas de cristal. Cada rama, su propio universo.</p>
+    <div class="carousel" id="carousel" tabindex="0" aria-label="Carrusel de ramas Tonalix"></div>
+    <div class="carousel-nav">
+      <button class="pill" id="prevBtn" type="button" aria-label="Anterior">←</button>
+      <button class="pill" id="nextBtn" type="button" aria-label="Siguiente">→</button>
+    </div>
+  </section>
+
+  <section id="ops" class="section">
+    <p class="kicker">(02) — Tonalix Ops</p>
+    <h2 class="big">como <em>nuevo</em></h2>
+    <p class="lede">Tapicería, cocinas, electrodomésticos y protectores. Secado en 4 a 6 horas, químicos biodegradables y garantía de 7 días. Precios desde, en MXN; el final depende del tamaño y el estado.</p>
+    <div class="grid" id="services"></div>
+    <p class="note" id="totalNote">Toca servicios para armar tu cotización estimada.</p>
+  </section>
+
+  <section id="metodo" class="section">
+    <p class="kicker">(03) — El método</p>
+    <h2 class="big">Protocolo de <em>9 pasos</em></h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="neralu" class="section">
+    <p class="kicker">(04) — La rama digital</p>
+    <h2 class="big">Mundo <em>Neralu</em></h2>
+    <p class="lede">Apps hechas desde cero para mejorar poco a poco: Android TV, Android universal y utilidades a medida. Ahí vive <strong>Neralu Remote</strong>, la experiencia de televisión pensada para control remoto, junto a la constelación completa de apps.</p>
+    <a class="btn solid" href="https://naro-equals.github.io/portafolio-proyectos/" rel="noopener">Ver la constelación de apps ↗</a>
+  </section>
+
+  <section id="faq" class="section">
+    <p class="kicker">(05) — Sin letra chica</p>
+    <h2 class="big">Preguntas <em>frecuentes</em></h2>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <footer>
+    <p class="footer-big">TONALIX<sup>®</sup></p>
+    <p>Todo en movimiento · CDMX y zonas metropolitanas del Estado de México a menos de 40 km.</p>
+    <p><a href="https://naro-equals.github.io/portafolio-proyectos/" rel="noopener">Mundo Neralu ↗</a> · <a href="#inicio">Volver arriba ↑</a></p>
+    <p class="fine">© 2026 Abraham García / Tonalix Group — Todos los derechos reservados.</p>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
